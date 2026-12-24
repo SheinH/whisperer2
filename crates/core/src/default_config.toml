@@ -1,0 +1,57 @@
+# Whisperer settings. Changes apply from the next dictation on; no restart is needed.
+# The API key is not in here. It is in the system's credential store (see Settings).
+
+[service]
+# The Azure AI Foundry resource, e.g. "https://<resource>.services.ai.azure.com".
+endpoint = ""
+# The name of the MAI-Transcribe-2-Streaming deployment.
+deployment = ""
+# A code such as "en", or "" to detect the language.
+language = ""
+# How long the final transcript may take after you stop talking.
+final_timeout_ms = 8000
+
+[hotkeys]
+# Names are positions on a US keyboard. Modifiers are Command, Control, Option and Shift. A
+# modifier key can also be a hotkey on its own, e.g. "RightOption".
+hold = ["F13"]              # talk while held
+hold_then_enter = ["F17"]   # the same, then press Enter; also ends a toggled dictation
+toggle = ["F16"]            # press to start, press again to stop
+start = ["Option+Z"]
+stop = ["Option+X"]
+stop_then_enter = ["Option+C"]
+# These two are ordinary keys except during a dictation.
+cancel = ["Escape"]
+select_all = ["="]          # select the whole text field, so that the transcript replaces it
+
+[recording]
+# A forgotten toggle stops by itself after this long.
+max_seconds = 900
+# Keeps listening for a moment after you let go, for the end of the last word.
+tail_ms = 40
+
+[insertion]
+# "paste": paste the final transcript, then restore the clipboard.
+# "type":  type the final transcript.
+# "live":  type finalized words while you are still talking.
+method = "paste"
+# How long the pasted text stays on the clipboard. Raise it if slow apps paste the old contents.
+restore_delay_ms = 300
+# When typing: 1 to 20 characters per key event. Use 1 for apps that drop characters.
+chars_per_event = 20
+# End every transcript with a space ("paste" and "type").
+trailing_space = false
+
+# Exceptions, by bundle identifier (macOS) or file name (Windows). Repeat for each app.
+# [[insertion.apps]]
+# id = "com.example.terminal"
+# method = "type"
+
+[overlay]
+enabled = true
+# Show the words as they are recognized.
+transcript = true
+
+[sounds]
+# Play a sound when recording starts and stops. Failures always make one.
+cues = false
